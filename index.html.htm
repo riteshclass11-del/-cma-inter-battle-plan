@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CMA Inter — Battle Plan 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #18181f;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f0f0f5;
+  --text2: #9898a8;
+  --text3: #5a5a6a;
+  --ble: #4d9eff;
+  --ble-dim: rgba(77,158,255,0.12);
+  --ble-glow: rgba(77,158,255,0.25);
+  --fa: #ffb347;
+  --fa-dim: rgba(255,179,71,0.12);
+  --fa-glow: rgba(255,179,71,0.25);
+  --tax: #4dffb4;
+  --tax-dim: rgba(77,255,180,0.12);
+  --tax-glow: rgba(77,255,180,0.25);
+  --cost: #ff6b6b;
+  --cost-dim: rgba(255,107,107,0.12);
+  --cost-glow: rgba(255,107,107,0.25);
+  --gold: #ffd700;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-brand {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-brand span {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text3);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text2);
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  font-weight: 400;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+  background: var(--bg3);
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 2rem 4rem;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  animation: pulse 8s ease-in-out infinite;
+}
+
+.hero-glow-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(77,158,255,0.08) 0%, transparent 70%);
+  top: 10%; left: -10%;
+}
+
+.hero-glow-2 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(77,255,180,0.06) 0%, transparent 70%);
+  bottom: 0; right: -15%;
+  animation-delay: 4s;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 900px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--tax);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  padding: 6px 16px;
+  border: 1px solid rgba(77,255,180,0.2);
+  border-radius: 100px;
+  background: rgba(77,255,180,0.05);
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--tax);
+  border-radius: 50%;
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(48px, 8vw, 88px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title .line1 { display: block; color: var(--text); }
+.hero-title .line2 {
+  display: block;
+  background: linear-gradient(135deg, var(--ble) 0%, var(--tax) 50%, var(--fa) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 17px;
+  color: var(--text2);
+  font-weight: 300;
+  max-width: 520px;
+  margin: 0 auto 3rem;
+  line-height: 1.7;
+}
+
+.hero-chips {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid;
+}
+
+.chip-blue { background: var(--ble-dim); border-color: rgba(77,158,255,0.3); color: var(--ble); }
+.chip-green { background: var(--tax-dim); border-color: rgba(77,255,180,0.3); color: var(--tax); }
+.chip-orange { background: var(--fa-dim); border-color: rgba(255,179,71,0.3); color: var(--fa); }
+.chip-red { background: var(--cost-dim); border-color: rgba(255,107,107,0.3); color: var(--cost); }
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  max-width: 700px;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+}
+
+.hero-stat {
+  background: var(--bg2);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  transition: background 0.2s;
+}
+
+.hero-stat:hover { background: var(--bg3); }
+.hero-stat-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.hero-stat-lbl {
+  font-size: 11px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ── SECTION ── */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.section-sub {
+  font-size: 15px;
+  color: var(--text2);
+  font-weight: 300;
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 3rem;
+}
+
+/* ── PHASES TIMELINE ── */
+.phases {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+.phases::before {
+  content: '';
+  position: absolute;
+  left: 29px; top: 30px; bottom: 30px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--ble), var(--fa), var(--tax), var(--cost), var(--ble-dim));
+}
+
+.phase-item {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 1.5rem;
+  position: relative;
+  padding-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s;
+}
+
+.phase-item.visible { opacity: 1; transform: translateY(0); }
+
+.phase-dot {
+  width: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.phase-circle {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  background: var(--bg);
+  flex-shrink: 0;
+  margin-left: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.phase-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  background: var(--bg2);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.phase-card:hover {
+  border-color: var(--border2);
+  background: var(--bg3);
+  transform: translateX(4px);
+}
+
+.phase-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.phase-month {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.phase-name {
+  font-size: 12px;
+  color: var(--text2);
+  font-weight: 400;
+}
+
+.phase-badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  white-space: nowrap;
+  font-weight: 500;
+  font-family: 'DM Mono', monospace;
+}
+
+.phase-targets {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.phase-targets.open { display: flex; }
+
+.target-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+.target-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.toggle-arrow {
+  font-size: 11px;
+  color: var(--text3);
+  transition: transform 0.2s;
+  margin-top: 4px;
+}
+
+.toggle-arrow.open { transform: rotate(180deg); }
+
+/* ── SUBJECT CARDS ── */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.subj-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  background: var(--bg2);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.subj-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+
+.subj-card.ble::before { background: linear-gradient(90deg, var(--ble), transparent); }
+.subj-card.fa::before { background: linear-gradient(90deg, var(--fa), transparent); }
+.subj-card.tax::before { background: linear-gradient(90deg, var(--tax), transparent); }
+.subj-card.cost::before { background: linear-gradient(90deg, var(--cost), transparent); }
+
+.subj-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.subj-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.25rem;
+}
+
+.subj-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.subj-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.subj-meta { font-size: 12px; color: var(--text3); }
+
+.subj-target-score {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 1rem;
+}
+
+.score-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.score-label { font-size: 13px; color: var(--text2); }
+
+.subj-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.subj-chapters.open { max-height: 600px; }
+
+.chapter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.chapter-row:last-child { border-bottom: none; }
+
+.chk {
+  width: 16px; height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border2);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.chk.done {
+  background: #22863a;
+  border-color: #22863a;
+  color: white;
+}
+
+.chapter-name {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.4;
+  flex: 1;
+}
+
+.chapter-name.done { text-decoration: line-through; color: var(--text3); }
+
+.expand-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text3);
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 6px 0 0;
+  font-family: 'DM Sans', sans-serif;
+  transition: color 0.2s;
+}
+
+.expand-btn:hover { color: var(--text2); }
+
+/* ── DAILY SCHEDULE ── */
+.schedule-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+.schedule-row:last-child { border-bottom: none; }
+.schedule-row:hover { background: var(--bg3); }
+
+.schedule-time {
+  padding: 14px 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--text3);
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  background: var(--bg2);
+}
+
+.schedule-act {
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.schedule-sub {
+  font-size: 11px;
+  color: var(--text3);
+  font-weight: 300;
+}
+
+/* ── WEEKLY TESTS ── */
+.tests-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.test-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  background: var(--bg2);
+  transition: all 0.3s;
+}
+
+.test-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-2px);
+}
+
+.test-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.test-subj {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.test-badge {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 100px;
+  font-family: 'DM Mono', monospace;
+}
+
+.test-qs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.test-q {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+.q-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  min-width: 22px;
+  padding-top: 1px;
+  font-weight: 500;
+}
+
+/* ── RULES ── */
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.rule-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  background: var(--bg2);
+  display: flex;
+  gap: 12px;
+  transition: all 0.3s;
+}
+
+.rule-card:hover {
+  border-color: var(--border2);
+  background: var(--bg3);
+}
+
+.rule-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--border2);
+  min-width: 30px;
+  line-height: 1;
+}
+
+.rule-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.rule-desc {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ── TRACKER SECTION ── */
+.tracker-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 1.5rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.tracker-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tracker-lbl {
+  font-size: 13px;
+  color: var(--text2);
+  width: 140px;
+  flex-shrink: 0;
+}
+
+.tracker-bar {
+  flex: 1;
+  height: 6px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.tracker-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.tracker-pct {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  width: 32px;
+  text-align: right;
+}
+
+/* ── RESOURCES ── */
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.resource-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  background: var(--bg2);
+  transition: all 0.3s;
+}
+
+.resource-card:hover { border-color: var(--border2); }
+.resource-subj {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.resource-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text2);
+  padding: 4px 0;
+  line-height: 1.5;
+}
+
+.resource-type {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  min-width: 26px;
+  padding-top: 1px;
+}
+
+/* ── STREAK ── */
+.streak-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  background: var(--bg2);
+  text-align: center;
+  margin-bottom: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.streak-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(255,215,0,0.06) 0%, transparent 60%);
+}
+
+.streak-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 72px;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.streak-label {
+  font-size: 13px;
+  color: var(--text2);
+  margin-bottom: 1.5rem;
+}
+
+.streak-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: var(--gold);
+  color: #000;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Syne', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-right: 8px;
+}
+
+.streak-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(255,215,0,0.2); }
+
+.streak-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: transparent;
+  color: var(--text2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.streak-btn-ghost:hover { background: var(--bg3); }
+
+/* ── FOOTER CTA ── */
+.footer-cta {
+  text-align: center;
+  padding: 5rem 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-cta-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.footer-cta-sub {
+  font-size: 16px;
+  color: var(--text2);
+  font-weight: 300;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--ble), var(--tax));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── SCROLL ANIMATIONS ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  nav { padding: 0 1rem; }
+  .nav-links { display: none; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .subjects-grid, .tests-grid, .rules-grid, .resources-grid { grid-template-columns: 1fr; }
+  .section { padding: 3rem 1.25rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    CMA INTER <span>Group 1 · Dec 2026</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#phases">Plan</a></li>
+    <li><a href="#subjects">Subjects</a></li>
+    <li><a href="#daily">Schedule</a></li>
+    <li><a href="#tests">Tests</a></li>
+    <li><a href="#tracker">Tracker</a></li>
+    <li><a href="#rules">Rules</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Battle Plan Active · May 20 → Nov 1, 2026</div>
+    <h1 class="hero-title">
+      <span class="line1">Clear CMA Inter</span>
+      <span class="line2">First Attempt.</span>
+    </h1>
+    <p class="hero-sub">Zero base to exam-ready in 165 days. Group 1 — all 4 subjects. 7 hours a day. No shortcuts, just a system that works.</p>
+    <div class="hero-chips">
+      <div class="chip chip-blue">📜 Business Law & Ethics</div>
+      <div class="chip chip-orange">📊 Financial Accounting</div>
+      <div class="chip chip-green">🧾 Taxation</div>
+      <div class="chip chip-red">⚙️ Cost Accounting</div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val" style="color:var(--ble)">165</div>
+        <div class="hero-stat-lbl">Study Days</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val" style="color:var(--fa)">7h</div>
+        <div class="hero-stat-lbl">Daily Hours</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val" style="color:var(--tax)">~1150</div>
+        <div class="hero-stat-lbl">Total Hours</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val" style="color:var(--cost)">60+</div>
+        <div class="hero-stat-lbl">Target Score</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHASES -->
+<section class="section fade-in" id="phases">
+  <div class="section-label">Timeline</div>
+  <h2 class="section-title">Phase-by-phase plan</h2>
+  <p class="section-sub">Every month has a clear mission. Click any phase to see the week-by-week targets.</p>
+
+  <div class="phases">
+    <div class="phase-item">
+      <div class="phase-dot">
+        <div class="phase-circle" style="border-color:var(--ble);color:var(--ble)">1</div>
+      </div>
+      <div class="phase-card" onclick="togglePhase(this)">
+        <div class="phase-card-header">
+          <div>
+            <div class="phase-month">May 20–31</div>
+            <div class="phase-name">Warm-up Phase · 12 days · 5 hrs/day</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="phase-badge" style="background:var(--ble-dim);border:1px solid rgba(77,158,255,0.2);color:var(--ble)">Starter</span>
+            <span class="toggle-arrow">▼</span>
+          </div>
+        </div>
+        <div class="phase-targets">
+          <div class="target-row"><div class="target-dot" style="background:var(--ble)"></div>BLE: Indian Contract Act — formation, offer, acceptance, consideration, free consent, void agreements, breach, special contracts (indemnity, guarantee, bailment, agency)</div>
+          <div class="target-row"><div class="target-dot" style="background:var(--fa)"></div>FA: Accounting concepts + 15 journal entries per day from Day 1 + ledger posting basics</div>
+          <div class="target-row"><div class="target-dot" style="background:var(--tax)"></div>Tax: Basic concepts (PY, AY, person, assessee) + Residential status + 5 problems</div>
+          <div class="target-row"><div class="target-dot" style="background:var(--cost)"></div>Cost: Cost concepts + cost sheet format + 5 cost sheet problems</div>
+          <div class="target-row"><div class="target-dot" style="background:#888"></div>Sunday May 24: BLE test — Contract Act questions. Sunday May 31: FA test — journal basics</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-item">
+      <div class="phase-dot">
+        <div class="phase-circle" style="border-color:var(--fa);color:var(--fa)">2</div>
+      </div>
+      <div class="phase-card" onclick="togglePhase(this)">
+        <div class="phase-card-header">
+          <div>
+            <div class="phase-month">June 2026</div>
+            <div class="phase-name">Foundation Month · 30 days · 7 hrs/day</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="phase-badge" style="background:var(--fa-dim);border:1px solid rgba(255,179,71,0.2);color:var(--fa)">Foundation</span>
+            <span class="toggle-arrow">▼</span>
+          </div>
+        </div>
+        <div class="phase-targets">
+          <div class="target-row"><div class="target-dot" style="background:var(--ble)"></div>BLE COMPLETE: Sale of Goods Act, NI Act, Partnership Act, Companies Act, Business Ethics, CSR, Corporate Governance, Consumer Protection, Competition Act, IPR</div>
+          <div class="target-row"><div class="target-dot" style="background:var(--fa)"></div>FA: Final accounts with adjustments, depreciation SLM/WDV, AS 1/2/6/9, bank reconciliation, consignment, inventory valuation</div>
+          <div class="target-row"><div class="target-dot" style="background:var(--tax)"></div>Tax (DT): Salary income, House Property, PGBP — 4 problems each topic</div>
+          <div class="target-row"><div class="target-dot" style="background:var(--cost)"></div>Cost: Material (EOQ, FIFO, LIFO), Labour (time wage, piece rate, idle time), Overhead (absorption, machine hr rate) — 5–6 problems each</div>
+          <div class="target-row"><div class="target-dot" style="background:#888"></div>Tests: Wk1 BLE | Wk2 FA | Wk3 Tax | Wk4 Cost — every Sunday</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-item">
+      <div class="phase-dot">
+        <div class="phase-circle" style="border-color:var(--tax);color:var(--tax)">3</div>
+      </div>
+      <div class="phase-card" onclick="togglePhase(this)">
+        <div class="phase-card-header">
+          <div>
+            <div class="phase-month">July 2026</div>
+            <div class="phase-name">Deep Coverage · 31 days · 7 hrs/day</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="phase-badge" style="background:var(--tax-dim);border:1px solid rgba(77,255,180,0.2);color:var(--tax)">Deep Study</span>
+            <span class="toggle-arrow">▼</span>
+          </div>
+        </div>
+        <div class="phase-targets">
+          <div class="target-row"><div class="target-dot" style="background:var(--fa)"></div>FA: Partnership accounts (admission, retirement, dissolution), company accounts (shares, debentures), cash flow statement AS 3, AS 10/11/13/15/17/22</div>
+          <div class="target-row"><div class="target-dot" style="background:var(--tax)"></div>DT: Capital gains (STCG/LTCG, Sec 54/54F/54EC exemptions), other sources, clubbing, set-off, deductions 80C–80U, full tax computation</div>
+          <div class="target-row"><div class="target-dot" style="background:var(--tax)"></div>GST BEGINS: Constitutional background, supply concept Sec 7–9, exemptions, place of supply, time of supply, valuation rules</div>
+          <div class="target-row"><div class="target-dot" style="background:var(--cost)"></div>Cost: Job/batch/contract costing, process costing (normal/abnormal loss, joint products), standard costing variances (material, labour, overhead)</div>
+          <div class="target-row"><div class="target-dot" style="background:var(--ble)"></div>BLE: Maintenance mode — 30 min/day notes revision only + 1 past paper question/day</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-item">
+      <div class="phase-dot">
+        <div class="phase-circle" style="border-color:var(--text3);color:var(--text3)">4</div>
+      </div>
+      <div class="phase-card" onclick="togglePhase(this)">
+        <div class="phase-card-header">
+          <div>
+            <div class="phase-month">August 2026</div>
+            <div class="phase-name">Completion Month · 31 days · 7 hrs/day</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="phase-badge" style="background:rgba(255,255,255,0.05);border:1px solid var(--border2);color:var(--text2)">Completion</span>
+            <span class="toggle-arrow">▼</span>
+          </div>
+        </div>
+        <div class="phase-targets">
+          <div class="target-row"><div class="target-dot" style="background:var(--fa)"></div>FA: Branch accounting, hire purchase, ratio analysis — ALL FA chapters complete by end of August</div>
+          <div class="target-row"><div class="target-dot" style="background:var(--tax)"></div>GST COMPLETE: ITC full chapter (Sec 16–21), registration, returns (GSTR-1, GSTR-3B), payment, TDS/TCS, e-way bill, reverse charge mechanism</div>
+          <div class="target-row"><div class="target-dot" style="background:var(--cost)"></div>Cost: Marginal costing (CVP, BEP, P/V ratio, make-or-buy decisions), budgetary control — ALL chapters complete</div>
+          <div class="target-row"><div class="target-dot" style="background:#888"></div>Past papers: 2 past papers per subject — timed 3 hrs each. Mark all wrong answers. Build weak chapter list.</div>
+          <div class="target-row"><div class="target-dot" style="background:#888"></div>Start making 1-page summary sheets per chapter — for rapid September revision</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-item">
+      <div class="phase-dot">
+        <div class="phase-circle" style="border-color:var(--cost);color:var(--cost)">5</div>
+      </div>
+      <div class="phase-card" onclick="togglePhase(this)">
+        <div class="phase-card-header">
+          <div>
+            <div class="phase-month">Sep – Oct 2026</div>
+            <div class="phase-name">Revision + Mocks · 61 days · Target: Nov 1 done</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="phase-badge" style="background:var(--cost-dim);border:1px solid rgba(255,107,107,0.2);color:var(--cost)">Final Push</span>
+            <span class="toggle-arrow">▼</span>
+          </div>
+        </div>
+        <div class="phase-targets">
+          <div class="target-row"><div class="target-dot" style="background:var(--cost)"></div>SEPTEMBER WK1 — CRITICAL: Download Finance Act 2026 amendment notes (MEPL Classes + CA Mayank Trivedi Telegram). DT + GST amendments both.</div>
+          <div class="target-row"><div class="target-dot" style="background:#888"></div>Sep Wk2–3: Rapid revision — 2 days per subject from summary notes only. No fresh chapters.</div>
+          <div class="target-row"><div class="target-dot" style="background:#888"></div>Sep Wk4: 1 fresh past paper per subject — timed 3 hrs each. Fix remaining weak chapters.</div>
+          <div class="target-row"><div class="target-dot" style="background:var(--cost)"></div>Oct Wk1: Mock 1 BLE (3 hrs) | Oct Wk2: Mock 2 FA (3 hrs) | Oct Wk3: Mock 3 Tax (3 hrs) | Oct Wk4: Mock 4 Cost (3 hrs)</div>
+          <div class="target-row"><div class="target-dot" style="background:#888"></div>Oct 15–31: Third revision from notes. Memorize formulas, key definitions, AS standards list, tax slab rates. Nov 1 = fully prepared.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SUBJECTS -->
+<section class="section fade-in" id="subjects">
+  <div class="section-label">Subjects</div>
+  <h2 class="section-title">All 4 subjects · chapter tracker</h2>
+  <p class="section-sub">Tap any chapter to mark it done. Your progress saves automatically.</p>
+
+  <div class="tracker-bar-wrap" style="margin-bottom:1.5rem">
+    <div class="tracker-row"><span class="tracker-lbl" style="color:var(--ble)">📜 BLE</span><div class="tracker-bar"><div class="tracker-fill" style="background:var(--ble);width:0%" id="pb-ble"></div></div><span class="tracker-pct" style="color:var(--ble)" id="pct-ble">0%</span></div>
+    <div class="tracker-row"><span class="tracker-lbl" style="color:var(--fa)">📊 FA</span><div class="tracker-bar"><div class="tracker-fill" style="background:var(--fa);width:0%" id="pb-fa"></div></div><span class="tracker-pct" style="color:var(--fa)" id="pct-fa">0%</span></div>
+    <div class="tracker-row"><span class="tracker-lbl" style="color:var(--tax)">🧾 Taxation</span><div class="tracker-bar"><div class="tracker-fill" style="background:var(--tax);width:0%" id="pb-tx"></div></div><span class="tracker-pct" style="color:var(--tax)" id="pct-tx">0%</span></div>
+    <div class="tracker-row"><span class="tracker-lbl" style="color:var(--cost)">⚙️ Cost</span><div class="tracker-bar"><div class="tracker-fill" style="background:var(--cost);width:0%" id="pb-co"></div></div><span class="tracker-pct" style="color:var(--cost)" id="pct-co">0%</span></div>
+  </div>
+
+  <div class="subjects-grid" id="subjects-grid"></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DAILY SCHEDULE -->
+<section class="section fade-in" id="daily">
+  <div class="section-label">Daily Routine</div>
+  <h2 class="section-title">7-hour fixed schedule</h2>
+  <p class="section-sub">Same structure every day. Subject content rotates. Structure never changes. This is non-negotiable.</p>
+
+  <div class="schedule-grid">
+    <div class="schedule-row"><div class="schedule-time">6:00–6:30</div><div class="schedule-act">Wake up + breakfast + review yesterday's notes<div class="schedule-sub">30 min — reactivates yesterday's learning before fresh study</div></div></div>
+    <div class="schedule-row"><div class="schedule-time" style="color:var(--ble)">6:30–8:00</div><div class="schedule-act" style="border-left:2px solid var(--ble)">📜 BLE / Theory subject<div class="schedule-sub">1.5 hrs — morning brain is best for pure reading and retention</div></div></div>
+    <div class="schedule-row"><div class="schedule-time" style="color:var(--fa)">8:00–10:00</div><div class="schedule-act" style="border-left:2px solid var(--fa)">📊 Financial Accounting — theory + problems<div class="schedule-sub">2 hrs — 40 min theory, 80 min solving problems. Never split these.</div></div></div>
+    <div class="schedule-row"><div class="schedule-time">10:00–10:20</div><div class="schedule-act">Break — walk, eat, no study content<div class="schedule-sub">Brain reset — mandatory. Don't skip.</div></div></div>
+    <div class="schedule-row"><div class="schedule-time" style="color:var(--cost)">10:20–12:00</div><div class="schedule-act" style="border-left:2px solid var(--cost)">⚙️ Cost Accounting — mostly problems<div class="schedule-sub">1 hr 40 min — 20 min theory, 80 min numericals</div></div></div>
+    <div class="schedule-row"><div class="schedule-time">12:00–1:00</div><div class="schedule-act">Lunch + rest — zero studying<div class="schedule-sub">Full break — morning learning consolidates during rest</div></div></div>
+    <div class="schedule-row"><div class="schedule-time" style="color:var(--tax)">1:00–2:30</div><div class="schedule-act" style="border-left:2px solid var(--tax)">🧾 Taxation — DT or GST alternate days<div class="schedule-sub">1.5 hrs — theory + 3 problems on the same topic, same session</div></div></div>
+    <div class="schedule-row"><div class="schedule-time">2:30–2:45</div><div class="schedule-act">Short break</div></div>
+    <div class="schedule-row"><div class="schedule-time" style="color:var(--gold)">2:45–3:30</div><div class="schedule-act" style="border-left:2px solid var(--gold)">Recall session — write key points without looking<div class="schedule-sub">45 min — this single habit moves knowledge to long-term memory</div></div></div>
+    <div class="schedule-row"><div class="schedule-time">3:30–4:00</div><div class="schedule-act">1 past paper question — any subject<div class="schedule-sub">30 min — builds exam writing habit from Day 1</div></div></div>
+    <div class="schedule-row"><div class="schedule-time">Evening</div><div class="schedule-act">Free time · YouTube lecture if needed (max 45 min)<div class="schedule-sub">No heavy study after 5 PM — let content consolidate</div></div></div>
+    <div class="schedule-row"><div class="schedule-time">Night</div><div class="schedule-act">10-min plan for tomorrow<div class="schedule-sub">Know what you'll study before sleeping — eliminates morning confusion</div></div></div>
+  </div>
+
+  <div style="margin-top:1rem;padding:1rem 1.25rem;background:var(--tax-dim);border:1px solid rgba(77,255,180,0.15);border-radius:var(--radius);font-size:13px;color:var(--tax)">
+    ☀️ <strong>Sunday rule:</strong> 3 hours only — revise notes from all 4 subjects. No new chapters. Non-negotiable. This prevents burnout over 5.5 months.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WEEKLY TESTS -->
+<section class="section fade-in" id="tests">
+  <div class="section-label">Weekly Tests</div>
+  <h2 class="section-title">Self-test every Sunday</h2>
+  <p class="section-sub">1 subject per week, rotating. 30 marks. 45 minutes. No notes. Mark yourself strictly — wrong answers = chapters to attack next week.</p>
+
+  <div class="tests-grid">
+    <div class="test-card">
+      <div class="test-header">
+        <div class="test-subj" style="color:var(--ble)">📜 BLE Test</div>
+        <span class="test-badge" style="background:var(--ble-dim);color:var(--ble);border:1px solid rgba(77,158,255,0.2)">30 marks · 45 min</span>
+      </div>
+      <div class="test-qs">
+        <div class="test-q"><span class="q-num">Q1</span>What are the essentials of a valid contract? Explain each with examples. (10 marks)</div>
+        <div class="test-q"><span class="q-num">Q2</span>Distinguish between void and voidable contracts. Give 3 examples of each. (6 marks)</div>
+        <div class="test-q"><span class="q-num">Q3</span>What is a contract of guarantee? How does it differ from indemnity? (7 marks)</div>
+        <div class="test-q"><span class="q-num">Q4</span>Explain crossing of a cheque under the Negotiable Instruments Act. (7 marks)</div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-header">
+        <div class="test-subj" style="color:var(--fa)">📊 FA Test</div>
+        <span class="test-badge" style="background:var(--fa-dim);color:var(--fa);border:1px solid rgba(255,179,71,0.2)">30 marks · 45 min</span>
+      </div>
+      <div class="test-qs">
+        <div class="test-q"><span class="q-num">Q1</span>Prepare final accounts with 6 adjustments from a given trial balance. (15 marks)</div>
+        <div class="test-q"><span class="q-num">Q2</span>Machine cost ₹5,00,000. Calculate depreciation for 3 years under SLM @10% and WDV @15%. Show journal entries. (8 marks)</div>
+        <div class="test-q"><span class="q-num">Q3</span>Explain AS 2 — Valuation of Inventories. How is NRV determined? (7 marks)</div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-header">
+        <div class="test-subj" style="color:var(--tax)">🧾 Taxation Test</div>
+        <span class="test-badge" style="background:var(--tax-dim);color:var(--tax);border:1px solid rgba(77,255,180,0.2)">30 marks · 45 min</span>
+      </div>
+      <div class="test-qs">
+        <div class="test-q"><span class="q-num">Q1</span>Compute taxable salary: Basic ₹40,000/m, DA ₹10,000/m, HRA ₹15,000/m, rent ₹12,000/m (Delhi). (12 marks)</div>
+        <div class="test-q"><span class="q-num">Q2</span>Mr. A has PGBP income ₹8,00,000. Compute taxable income after all deductions including 80C ₹1,50,000. (10 marks)</div>
+        <div class="test-q"><span class="q-num">Q3</span>Explain Input Tax Credit under GST. What are the conditions for availing ITC? (8 marks)</div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-header">
+        <div class="test-subj" style="color:var(--cost)">⚙️ Cost Test</div>
+        <span class="test-badge" style="background:var(--cost-dim);color:var(--cost);border:1px solid rgba(255,107,107,0.2)">30 marks · 45 min</span>
+      </div>
+      <div class="test-qs">
+        <div class="test-q"><span class="q-num">Q1</span>Prepare a cost sheet showing prime cost, works cost, cost of production and cost of sales. (12 marks)</div>
+        <div class="test-q"><span class="q-num">Q2</span>Calculate all material variances (MPV, MUV, MMV, MYV) from given standard vs actual data. (10 marks)</div>
+        <div class="test-q"><span class="q-num">Q3</span>Fixed costs ₹2,40,000, SP ₹80/unit, VC ₹50/unit. Find BEP and margin of safety if actual sales = 12,000 units. (8 marks)</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem;padding:1.25rem;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius)">
+    <div style="font-size:13px;font-weight:500;margin-bottom:0.75rem;color:var(--text)">Test rotation schedule</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">
+      <div style="font-size:12px;color:var(--text2);padding:8px;background:var(--bg3);border-radius:var(--radius-sm)"><span style="color:var(--text3);display:block;margin-bottom:3px;font-family:'DM Mono',monospace;font-size:10px">MAY 20–31</span>Sun May 24: BLE | Sun May 31: FA</div>
+      <div style="font-size:12px;color:var(--text2);padding:8px;background:var(--bg3);border-radius:var(--radius-sm)"><span style="color:var(--text3);display:block;margin-bottom:3px;font-family:'DM Mono',monospace;font-size:10px">JUNE</span>Wk1: BLE | Wk2: FA | Wk3: Tax | Wk4: Cost</div>
+      <div style="font-size:12px;color:var(--text2);padding:8px;background:var(--bg3);border-radius:var(--radius-sm)"><span style="color:var(--text3);display:block;margin-bottom:3px;font-family:'DM Mono',monospace;font-size:10px">JULY</span>Wk1: FA | Wk2: Cost | Wk3: Tax+GST | Wk4: BLE</div>
+      <div style="font-size:12px;color:var(--text2);padding:8px;background:var(--bg3);border-radius:var(--radius-sm)"><span style="color:var(--text3);display:block;margin-bottom:3px;font-family:'DM Mono',monospace;font-size:10px">AUG–SEP</span>Full ICMAI past papers — 1 per Sunday</div>
+      <div style="font-size:12px;color:var(--text2);padding:8px;background:var(--bg3);border-radius:var(--radius-sm)"><span style="color:var(--text3);display:block;margin-bottom:3px;font-family:'DM Mono',monospace;font-size:10px">OCTOBER</span>Full mocks — BLE / FA / Tax / Cost</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TRACKER -->
+<section class="section fade-in" id="tracker">
+  <div class="section-label">Progress</div>
+  <h2 class="section-title">Daily streak tracker</h2>
+  <p class="section-sub">Mark every day you study. Watch the streak build. Consistency is everything.</p>
+
+  <div class="streak-box">
+    <div class="streak-num" id="streak-display">0</div>
+    <div class="streak-label">day study streak 🔥</div>
+    <button class="streak-btn" onclick="markToday()">✓ Mark today done</button>
+    <button class="streak-btn-ghost" onclick="resetStreak()">Reset</button>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RULES -->
+<section class="section fade-in" id="rules">
+  <div class="section-label">Non-negotiables</div>
+  <h2 class="section-title">10 rules to clear CMA Inter</h2>
+  <p class="section-sub">Students who fail CMA Inter don't fail because they're not smart. They fail because they break these rules.</p>
+
+  <div class="rules-grid">
+    <div class="rule-card"><div class="rule-num">01</div><div><div class="rule-title">Theory + problems same day</div><div class="rule-desc">Never read theory and plan to solve problems tomorrow. Read a chapter, solve 5 problems that same session. No exceptions.</div></div></div>
+    <div class="rule-card"><div class="rule-num">02</div><div><div class="rule-title">Write, don't just read</div><div class="rule-desc">After reading any BLE Act — close the book and write 10 points from memory. CMA is a written exam. Train for that from Day 1.</div></div></div>
+    <div class="rule-card"><div class="rule-num">03</div><div><div class="rule-title">Sunday is revision only</div><div class="rule-desc">No new chapters on Sunday. Read notes, consolidate. Students who skip Sunday revision retain 40% less over time.</div></div></div>
+    <div class="rule-card"><div class="rule-num">04</div><div><div class="rule-title" style="color:var(--cost)">Amendments are exam-critical</div><div class="rule-desc">Finance Act 2026 changes are directly asked. Download amendment notes in September. Missing amendments = losing 10–15 marks on Tax paper.</div></div></div>
+    <div class="rule-card"><div class="rule-num">05</div><div><div class="rule-title">Attempt every single question</div><div class="rule-desc">ICMAI examiners give marks for steps, not just final answers. Even an incomplete answer with correct steps gets partial marks. Blank = zero.</div></div></div>
+    <div class="rule-card"><div class="rule-num">06</div><div><div class="rule-title">Practice under time pressure</div><div class="rule-desc">Every past paper in exactly 3 hours from August. Students who never time themselves panic in the exam hall and run out of time.</div></div></div>
+    <div class="rule-card"><div class="rule-num">07</div><div><div class="rule-title">Revision beats coverage</div><div class="rule-desc">Studying 1 chapter 3 times beats studying 3 chapters once. From September — no new topics. Only revision and past papers.</div></div></div>
+    <div class="rule-card"><div class="rule-num">08</div><div><div class="rule-title">Sleep 7 hours minimum</div><div class="rule-desc">Memory consolidates during sleep. 12 hrs study + 4 hrs sleep is worse than 7 hrs study + 7 hrs sleep. Non-negotiable.</div></div></div>
+    <div class="rule-card"><div class="rule-num">09</div><div><div class="rule-title">Track weak chapters weekly</div><div class="rule-desc">After every test, list what went wrong. Attack those chapters first next week. Fastest route to improving your score.</div></div></div>
+    <div class="rule-card"><div class="rule-num" style="color:var(--gold)">10</div><div><div class="rule-title" style="color:var(--gold)">BLE is your gift paper</div><div class="rule-desc">100% theory, very predictable patterns, high scoring. Getting 65+ in BLE creates a safety buffer. Never treat it as low-priority.</div></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESOURCES -->
+<section class="section fade-in">
+  <div class="section-label">Resources</div>
+  <h2 class="section-title">Free resources — all 4 subjects</h2>
+  <p class="section-sub">Every resource listed here is completely free. No paid courses needed.</p>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="resource-subj" style="color:var(--ble)">📜 Business Law & Ethics</div>
+      <div class="resource-item"><span class="resource-type">YT</span>MEPL Classes — BLE full playlist</div>
+      <div class="resource-item"><span class="resource-type">YT</span>Shreshta for CA/CMA — BLE lectures</div>
+      <div class="resource-item"><span class="resource-type">TG</span>t.me/shreshtaforcacma</div>
+      <div class="resource-item"><span class="resource-type">TG</span>t.me/meplclasses</div>
+      <div class="resource-item"><span class="resource-type">PDF</span>ICMAI study material (free at icmai.in)</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-subj" style="color:var(--fa)">📊 Financial Accounting</div>
+      <div class="resource-item"><span class="resource-type">YT</span>MEPL Classes — FA full playlist</div>
+      <div class="resource-item"><span class="resource-type">YT</span>Nikunj Goenka Classes — FA</div>
+      <div class="resource-item"><span class="resource-type">TG</span>t.me/meplclasses</div>
+      <div class="resource-item"><span class="resource-type">PDF</span>ICMAI past papers + suggested answers</div>
+      <div class="resource-item"><span class="resource-type">WEB</span>icmai.in → Students → Suggested Answers</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-subj" style="color:var(--tax)">🧾 Taxation (DT + GST)</div>
+      <div class="resource-item"><span class="resource-type">YT</span>CA Khurshid Ansari — Direct Tax (free full course)</div>
+      <div class="resource-item"><span class="resource-type">YT</span>Vsmart Academy (Vishal Bhattad) — GST</div>
+      <div class="resource-item"><span class="resource-type">YT</span>Think GST Think Vishal Sir — GST deep dives</div>
+      <div class="resource-item"><span class="resource-type">TG</span>t.me/camayanktrivedi (amendments)</div>
+      <div class="resource-item"><span class="resource-type">TG</span>t.me/vsmartacademyofficial</div>
+    </div>
+    <div class="resource-card">
+      <div class="resource-subj" style="color:var(--cost)">⚙️ Cost Accounting</div>
+      <div class="resource-item"><span class="resource-type">YT</span>MEPL Classes — Cost Accounting playlist</div>
+      <div class="resource-item"><span class="resource-type">YT</span>Vsmart Academy — Cost Accounting</div>
+      <div class="resource-item"><span class="resource-type">TG</span>t.me/meplclasses</div>
+      <div class="resource-item"><span class="resource-type">TG</span>t.me/vsmartacademyofficial</div>
+      <div class="resource-item"><span class="resource-type">PDF</span>ICMAI past papers — Cost Accounting</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+  <div class="footer-cta-title">You have the plan.<br><span class="gradient-text">Now execute it.</span></div>
+  <div class="footer-cta-sub">CMA Inter Group 1 · December 2026 · You've got this.</div>
+</div>
+
+<script>
+// ── SUBJECT DATA ──
+const SUBJECTS = [
+  { id:'ble', name:'Business Law & Ethics', icon:'📜', cls:'ble', color:'var(--ble)', score:'65+', chapters:['Indian Contract Act — formation of contract','Indian Contract Act — performance & discharge','Indian Contract Act — breach & remedies','Special contracts (indemnity, guarantee, bailment, agency)','Sale of Goods Act 1930','Negotiable Instruments Act 1881','Partnership Act 1932','LLP Act','Companies Act — types & incorporation','Companies Act — directors & meetings','Consumer Protection Act 2019','Competition Act 2002','Intellectual Property Rights (IPR)','IT Act 2000','Business Ethics — theories & principles','Corporate Governance','CSR & stakeholder theory'] },
+  { id:'fa', name:'Financial Accounting', icon:'📊', cls:'fa', color:'var(--fa)', score:'60+', chapters:['Accounting principles & concepts','AS 1, 2, 6, 9 overview','Journal entries, ledger & trial balance','Final accounts with adjustments','Depreciation — SLM & WDV','Inventory valuation (AS 2)','Bank reconciliation statement','Consignment accounts','Branch accounting','Hire purchase & instalment','Partnership — admission & retirement','Partnership — dissolution','Company accounts — shares','Company accounts — debentures','AS 10, 11, 13, 15, 17, 22','Cash flow statement (AS 3)','Ratio analysis'] },
+  { id:'tx', name:'Taxation (DT + GST)', icon:'🧾', cls:'tax', color:'var(--tax)', score:'60+', chapters:['[DT] Basic concepts — PY, AY, person','[DT] Residential status','[DT] Exempted incomes Sec 10','[DT] Salary income Sec 15–17','[DT] House Property Sec 22–27','[DT] PGBP Sec 28–44','[DT] Capital Gains Sec 45–55A','[DT] Other sources of income','[DT] Clubbing & set-off of losses','[DT] Deductions 80C to 80U','[DT] Tax computation & rebate','[DT] Advance tax & TDS','[GST] Supply concept Sec 7–9','[GST] Exemptions from GST','[GST] Place of supply rules','[GST] Time of supply & valuation','[GST] Input Tax Credit (ITC) full','[GST] Registration Sec 22–30','[GST] Composition scheme','[GST] Returns — GSTR-1 & GSTR-3B','[GST] Payment, TDS & e-way bill','[GST] Reverse charge mechanism','[GST] Finance Act 2026 amendments'] },
+  { id:'co', name:'Cost Accounting', icon:'⚙️', cls:'cost', color:'var(--cost)', score:'60+', chapters:['Cost concepts & classification','Cost sheet format & problems','Material — EOQ & reorder levels','Material — FIFO, LIFO, weighted average','Labour cost — time wage & piece rate','Labour — idle time & labour turnover','Overhead — classification & departmentalization','Overhead — absorption & machine hr rate','Over/under absorption of overhead','Job costing & batch costing','Contract costing','Process costing — normal & abnormal loss','Process costing — joint & by-products','Service costing','Standard costing — intro & standards','Standard costing — material variances','Standard costing — labour variances','Standard costing — overhead variances','Marginal costing — CVP, BEP, P/V ratio','Marginal costing — decision making','Budgetary control — types of budgets','Flexible budgeting'] }
+];
+
+let chapDone = {};
+try { chapDone = JSON.parse(localStorage.getItem('cma_web_chaps') || '{}'); } catch(e) {}
+function saveChaps() { try { localStorage.setItem('cma_web_chaps', JSON.stringify(chapDone)); } catch(e) {} }
+
+function toggleChap(key) {
+  chapDone[key] = !chapDone[key];
+  saveChaps();
+  updateBars();
+  const box = document.getElementById('chk-' + key);
+  const txt = document.getElementById('txt-' + key);
+  if (box) { box.classList.toggle('done', !!chapDone[key]); box.textContent = chapDone[key] ? '✓' : ''; }
+  if (txt) { txt.classList.toggle('done', !!chapDone[key]); }
+}
+
+function updateBars() {
+  SUBJECTS.forEach(s => {
+    const total = s.chapters.length;
+    const done = s.chapters.filter((_, i) => chapDone[s.id + i]).length;
+    const pct = Math.round(done / total * 100);
+    const pb = document.getElementById('pb-' + s.id);
+    const pt = document.getElementById('pct-' + s.id);
+    if (pb) pb.style.width = pct + '%';
+    if (pt) pt.textContent = pct + '%';
+  });
+}
+
+function buildSubjects() {
+  const grid = document.getElementById('subjects-grid');
+  grid.innerHTML = '';
+  SUBJECTS.forEach(s => {
+    const done = s.chapters.filter((_, i) => chapDone[s.id + i]).length;
+    const card = document.createElement('div');
+    card.className = 'subj-card ' + s.cls;
+    card.innerHTML = `
+      <div class="subj-card-header">
+        <div class="subj-icon" style="background:${s.color}22">${s.icon}</div>
+        <div>
+          <div class="subj-name">${s.name}</div>
+          <div class="subj-meta">${s.chapters.length} chapters · ${done} done</div>
+        </div>
+      </div>
+      <div class="subj-target-score">
+        <div class="score-num" style="color:${s.color}">${s.score}</div>
+        <div class="score-label">target score</div>
+      </div>
+      <div class="subj-chapters" id="chaps-${s.id}">
+        ${s.chapters.map((ch, i) => {
+          const key = s.id + i;
+          const isDone = !!chapDone[key];
+          return `<div class="chapter-row" onclick="toggleChap('${key}')">
+            <div class="chk ${isDone ? 'done' : ''}" id="chk-${key}">${isDone ? '✓' : ''}</div>
+            <span class="chapter-name ${isDone ? 'done' : ''}" id="txt-${key}">${ch}</span>
+          </div>`;
+        }).join('')}
+      </div>
+      <button class="expand-btn" onclick="toggleChaps('${s.id}', this)">
+        <span>Show all chapters</span> <span style="font-size:10px">▼</span>
+      </button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function toggleChaps(id, btn) {
+  const el = document.getElementById('chaps-' + id);
+  const isOpen = el.classList.contains('open');
+  el.classList.toggle('open', !isOpen);
+  btn.querySelector('span').textContent = isOpen ? 'Show all chapters' : 'Hide chapters';
+  btn.querySelector('span:last-child').textContent = isOpen ? '▼' : '▲';
+}
+
+// ── PHASE TOGGLE ──
+function togglePhase(card) {
+  const targets = card.querySelector('.phase-targets');
+  const arrow = card.querySelector('.toggle-arrow');
+  const isOpen = targets.classList.contains('open');
+  targets.classList.toggle('open', !isOpen);
+  if (arrow) arrow.classList.toggle('open', !isOpen);
+}
+
+// ── STREAK ──
+let sk = {};
+try { sk = JSON.parse(localStorage.getItem('cma_web_streak') || '{}'); } catch(e) {}
+function saveSk() { try { localStorage.setItem('cma_web_streak', JSON.stringify(sk)); } catch(e) {} }
+
+function calcStreak() {
+  let s = 0;
+  const d = new Date(); d.setHours(0, 0, 0, 0);
+  const tk = d.toISOString().slice(0, 10);
+  if (!sk[tk]) d.setDate(d.getDate() - 1);
+  for (let i = 0; i < 200; i++) {
+    const k = d.toISOString().slice(0, 10);
+    if (sk[k]) { s++; d.setDate(d.getDate() - 1); } else break;
+  }
+  return s;
+}
+
+function markToday() {
+  const k = new Date().toISOString().slice(0, 10);
+  sk[k] = true; saveSk();
+  document.getElementById('streak-display').textContent = calcStreak();
+}
+
+function resetStreak() {
+  if (confirm('Reset your streak?')) { sk = {}; saveSk(); document.getElementById('streak-display').textContent = 0; }
+}
+
+// ── SCROLL ANIMATIONS ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+document.querySelectorAll('.phase-item').forEach(el => observer.observe(el));
+
+// ── INIT ──
+document.getElementById('streak-display').textContent = calcStreak();
+buildSubjects();
+updateBars();
+</script>
+</body>
+</html>
